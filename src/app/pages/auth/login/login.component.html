@@ -1,0 +1,36 @@
+<div class="login-container">
+  <h2>Iniciar Sesión</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="username">Correo electrónico</label>
+      <input
+        type="email"
+        id="username"
+        formControlName="username"
+        placeholder="ejemplo@correo.com"
+        required
+      />
+    </div>
+
+
+    <div class="form-group">
+  <label for="password">Contraseña</label>
+  <p-password
+    id="password"
+    formControlName="password"
+    placeholder="Contraseña"
+    [toggleMask]="true"
+    styleClass="w-full"
+  ></p-password>
+</div>
+
+    <button type="submit" [disabled]="loading">Iniciar sesión</button>
+  </form>
+
+  <div *ngIf="loading" class="loading">Procesando...</div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+</div>

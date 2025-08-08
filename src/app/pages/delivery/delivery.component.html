@@ -1,0 +1,56 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h1 class="admin-title">Panel de Repartidor</h1>
+  </div>
+
+  <div class="action-buttons">
+    <p-button label="Cerrar Sesión" icon="pi pi-power-off" (click)="logout()" styleClass="p-button-danger p-button-pastel" />
+  </div>
+
+  <!-- Map Container -->
+  <div class="map-container card">
+    <div id="map" style="height: 400px; border-radius: 8px;"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">Paquetes Asignados</h2>
+    <p-table [value]="packages" [tableStyle]="{ 'min-width': '50rem' }" class="packages-table">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>ID</th>
+          <th>Dirección de Entrega</th>
+          <th>Destinatario</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-package>
+        <tr>
+          <td>{{ package._id }}</td>
+          <td>{{ package.address }}</td>
+          <td>{{ package.recipientName }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="{
+              'status-transit': package.status === 'En transito',
+              'status-delivered': package.status === 'Entregado',
+              'status-returned': package.status === 'Regresado'
+            }">
+              {{ package.status }}
+            </span>
+          </td>
+          <td>
+            <p-dropdown
+              [options]="packageStatuses"
+              [(ngModel)]="package.status"
+              (onChange)="updatePackageStatus(package, package.status)"
+              optionLabel="label"
+              optionValue="value"
+              styleClass="p-dropdown"
+              placeholder="Cambiar estado"
+            />
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

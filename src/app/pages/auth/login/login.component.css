@@ -1,0 +1,127 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #F5F5F4; 
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Fuente especificada */
+}
+
+.login-container {
+  background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 100%); 
+  border-radius: var(--p-border-radius-lg); 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 400px; /* Ancho máximo */
+  margin: 1rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #1F2937; /* Gris oscuro para contraste */
+  text-align: center;
+  margin-bottom: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-group {
+  margin-bottom: 1.75rem;
+}
+
+/* Estilo de las etiquetas */
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4B5563; /* Gris medio para etiquetas */
+  margin-bottom: 0.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Estilo de los inputs */
+input {
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: var(--p-border-radius-md);
+  border: 1px solid #D1D5DB; /* Gris claro para borde */
+  font-size: 1rem;
+  color: #1F2937; /* Gris oscuro para texto */
+  background: #FFFFFF; /* Fondo blanco puro */
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+input:focus {
+  outline: none;
+  border-color: #3B82F6; 
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); /* Anillo de foco azul */
+}
+
+input::placeholder {
+  color: #9CA3AF; 
+  font-weight: 400;
+}
+
+button {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--p-border-radius-md);
+  background: #3B82F6; /* Azul vibrante para botón */
+  color: #FFFFFF; /* Texto blanco */
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+button:not(:disabled):hover {
+  background: #2563EB; 
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3); 
+}
+
+button:disabled {
+  background: #93C5FD; 
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.loading {
+  text-align: center;
+  color: #F59E0B; 
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.error {
+  color: #F472B6; /* Rosa suave para error */
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 1rem;
+  background: rgba(244, 114, 182, 0.1); /* Fondo rosa claro */
+  padding: 0.75rem;
+  border-radius: var(--p-border-radius-sm);
+  font-family: 'Inter', sans-serif;
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 1.75rem;
+    margin: 0.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  input,
+  button {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+  }
+}

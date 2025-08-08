@@ -1,0 +1,150 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h1 class="admin-title">Panel de Administración - Gestión de Paquetes</h1>
+  </div>
+
+  <div class="action-buttons">
+    <p-button label="Nuevo Paquete" icon="pi pi-plus" (click)="displayModal = true" styleClass="p-button-success p-button-pastel" />
+    <p-button label="Cerrar Sesión" icon="pi pi-power-off" (click)="logout()" styleClass="p-button-danger p-button-pastel" />
+  </div>
+
+  <div class="map-container card">
+    <div id="map" style="height: 400px; border-radius: 8px;"></div>
+  </div>
+
+  <div class="summary-container card">
+    <h2 class="section-title">Resumen de Paquetes</h2>
+    <div class="summary-stats">
+      <div class="stat-box">
+        <span class="stat-label">Total Paquetes</span>
+        <span class="stat-value">{{ packages.length }}</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">En Tránsito</span>
+        <span class="stat-value status-transit">{{ getPackageCountByStatus('En transito') }}</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Entregados</span>
+        <span class="stat-value status-delivered">{{ getPackageCountByStatus('Entregado') }}</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Regresados</span>
+        <span class="stat-value status-returned">{{ getPackageCountByStatus('Regresado') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">Repartidores</h2>
+    <p-table [value]="deliveries" [tableStyle]="{ 'min-width': '50rem' }" class="deliveries-table">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Repartidor</th>
+          <th>Estado</th>
+          <th>Ubicación</th>
+          <th>Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-delivery>
+        <tr>
+          <td>{{ delivery.username }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="{
+              'status-working': delivery.status === 'working',
+              'status-off': delivery.status === 'off'
+            }">
+              {{ delivery.status === 'working' ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>{{ delivery.location ? delivery.location.lat + ', ' + delivery.location.lng : 'Sin ubicación' }}</td>
+          <td>
+            <p-button label="Asignar Paquete" icon="pi pi-plus" (click)="openAssignPackageModal(delivery)" styleClass="p-button-info p-button-pastel" />
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Packages Table -->
+  <div class="card">
+    <h2 class="section-title">Paquetes</h2>
+    <p-table [value]="packages" [tableStyle]="{ 'min-width': '50rem' }" class="packages-table">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>ID</th>
+          <th>Dirección de Entrega</th>
+          <th>Estado</th>
+          <th>Destinatario</th>
+          <th>Repartidor</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-package>
+        <tr>
+          <td>{{ package._id }}</td>
+          <td>{{ package.address }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="{
+              'status-transit': package.status === 'En transito',
+              'status-delivered': package.status === 'Entregado',
+              'status-returned': package.status === 'Regresado'
+            }">
+              {{ package.status }}
+            </span>
+          </td>
+          <td>{{ package.recipientName }}</td>
+          <td>{{ getDeliveryName(package.assignedTo) }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Modal for Adding/Assigning Package -->
+  <p-dialog header="Asignar Nuevo Paquete" [(visible)]="displayModal" [modal]="true" [style]="{ width: '35vw' }" class="package-modal">
+    <form #packageForm="ngForm" class="modal-form">
+      <div class="p-fluid">
+        <div class="p-field">
+          <label for="packageId">ID del Paquete</label>
+          <p-inputText id="packageId" name="packageId" [(ngModel)]="packageId" placeholder="Ej: PKG-001" required />
+        </div>
+        <div class="p-field">
+          <label for="recipientName">Nombre del Destinatario</label>
+          <p-inputText id="recipientName" name="recipientName" [(ngModel)]="recipientName" placeholder="Ej: Juan Pérez" required />
+        </div>
+        <div class="p-field">
+          <label for="address">Dirección de Entrega</label>
+          <p-inputText id="address" name="address" [(ngModel)]="address" placeholder="Ej: Av. Reforma 123, CDMX" required />
+        </div>
+        <div class="p-field">
+          <label for="status">Estado</label>
+          <p-dropdown
+            id="status"
+            name="status"
+            [options]="packageStatuses"
+            [(ngModel)]="status"
+            placeholder="Selecciona un estado"
+            optionLabel="label"
+            optionValue="value"
+            required
+          />
+        </div>
+        <div class="p-field">
+          <label for="assignedTo">Repartidor</label>
+          <p-dropdown
+            id="assignedTo"
+            name="assignedTo"
+            [options]="deliveries"
+            [(ngModel)]="assignedTo"
+            optionLabel="username"
+            optionValue="_id"
+            [disabled]="selectedDelivery !== null"
+            placeholder="Selecciona un repartidor"
+          />
+        </div>
+      </div>
+    </form>
+    <ng-template pTemplate="footer">
+      <p-button label="Cancelar" icon="pi pi-times" (click)="displayModal = false" styleClass="p-button-text p-button-pastel" />
+      <p-button label="Asignar" icon="pi pi-check" (click)="assignPackage(); packageForm.reset()" styleClass="p-button-success p-button-pastel" [disabled]="!packageForm.valid" />
+    </ng-template>
+  </p-dialog>
+</div>

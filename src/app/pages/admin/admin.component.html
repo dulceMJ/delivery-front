@@ -1,3 +1,5 @@
+<p-toast position="top-right"></p-toast>
+
 <div class="admin-container">
   <div class="admin-header">
     <h1 class="admin-title">Panel de Administración - Gestión de Paquetes</h1>
@@ -13,11 +15,15 @@
   </div>
 
   <div class="summary-container card">
-    <h2 class="section-title">Resumen de Paquetes</h2>
+    <h2 class="section-title"> Paquetes</h2>
     <div class="summary-stats">
       <div class="stat-box">
         <span class="stat-label">Total Paquetes</span>
         <span class="stat-value">{{ packages.length }}</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Pendiente</span>
+        <span class="stat-value status-pending">{{ getPackageCountByStatus('Pendiente') }}</span>
       </div>
       <div class="stat-box">
         <span class="stat-label">En Tránsito</span>
@@ -65,7 +71,6 @@
     </p-table>
   </div>
 
-  <!-- Packages Table -->
   <div class="card">
     <h2 class="section-title">Paquetes</h2>
     <p-table [value]="packages" [tableStyle]="{ 'min-width': '50rem' }" class="packages-table">
@@ -84,6 +89,7 @@
           <td>{{ package.address }}</td>
           <td>
             <span class="status-badge" [ngClass]="{
+              'status-pending': package.status === 'Pendiente',
               'status-transit': package.status === 'En transito',
               'status-delivered': package.status === 'Entregado',
               'status-returned': package.status === 'Regresado'
@@ -98,53 +104,38 @@
     </p-table>
   </div>
 
-  <!-- Modal for Adding/Assigning Package -->
   <p-dialog header="Asignar Nuevo Paquete" [(visible)]="displayModal" [modal]="true" [style]="{ width: '35vw' }" class="package-modal">
     <form #packageForm="ngForm" class="modal-form">
       <div class="p-fluid">
         <div class="p-field">
-          <label for="packageId">ID del Paquete</label>
-          <p-inputText id="packageId" name="packageId" [(ngModel)]="packageId" placeholder="Ej: PKG-001" required />
-        </div>
-        <div class="p-field">
           <label for="recipientName">Nombre del Destinatario</label>
-          <p-inputText id="recipientName" name="recipientName" [(ngModel)]="recipientName" placeholder="Ej: Juan Pérez" required />
+          <input pInputText id="recipientName" name="recipientName" [(ngModel)]="recipientName" placeholder="Ej: Juan Pérez" required />
         </div>
         <div class="p-field">
           <label for="address">Dirección de Entrega</label>
-          <p-inputText id="address" name="address" [(ngModel)]="address" placeholder="Ej: Av. Reforma 123, CDMX" required />
-        </div>
-        <div class="p-field">
-          <label for="status">Estado</label>
-          <p-dropdown
-            id="status"
-            name="status"
-            [options]="packageStatuses"
-            [(ngModel)]="status"
-            placeholder="Selecciona un estado"
-            optionLabel="label"
-            optionValue="value"
-            required
-          />
+          <input pInputText id="address" name="address" [(ngModel)]="address" placeholder="Ej: Av. Reforma 123, CDMX" required />
         </div>
         <div class="p-field">
           <label for="assignedTo">Repartidor</label>
+          
           <p-dropdown
-            id="assignedTo"
-            name="assignedTo"
-            [options]="deliveries"
-            [(ngModel)]="assignedTo"
-            optionLabel="username"
-            optionValue="_id"
-            [disabled]="selectedDelivery !== null"
-            placeholder="Selecciona un repartidor"
-          />
+  id="assignedTo"
+  name="assignedTo"
+  [options]="deliveries"
+  [(ngModel)]="assignedTo"
+  optionLabel="username"
+  optionValue="_id"
+  [disabled]="selectedDelivery !== null"
+  placeholder="Selecciona un repartidor"
+/>
+
         </div>
+  
       </div>
     </form>
     <ng-template pTemplate="footer">
       <p-button label="Cancelar" icon="pi pi-times" (click)="displayModal = false" styleClass="p-button-text p-button-pastel" />
-      <p-button label="Asignar" icon="pi pi-check" (click)="assignPackage(); packageForm.reset()" styleClass="p-button-success p-button-pastel" [disabled]="!packageForm.valid" />
+      <p-button label="Asignar" icon="pi pi-check" (click)="assignPackage()" styleClass="p-button-success p-button-pastel" [disabled]="!packageForm.valid" />
     </ng-template>
   </p-dialog>
 </div>

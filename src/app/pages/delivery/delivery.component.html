@@ -1,6 +1,9 @@
-<div class="admin-container">
-  <div class="admin-header">
-    <h1 class="admin-title">Panel de Repartidor</h1>
+<p-toast position="top-right"></p-toast>
+<p-confirmDialog [style]="{ width: '35vw' }" class="confirm-dialog"></p-confirmDialog>
+
+<div class="delivery-container">
+  <div class="delivery-header">
+    <h1 class="delivery-title">Panel de Repartidor</h1>
   </div>
 
   <div class="action-buttons">
@@ -31,6 +34,7 @@
           <td>{{ package.recipientName }}</td>
           <td>
             <span class="status-badge" [ngClass]="{
+              'status-pending': package.status === 'Pendiente',
               'status-transit': package.status === 'En transito',
               'status-delivered': package.status === 'Entregado',
               'status-returned': package.status === 'Regresado'
@@ -41,12 +45,14 @@
           <td>
             <p-dropdown
               [options]="packageStatuses"
-              [(ngModel)]="package.status"
-              (onChange)="updatePackageStatus(package, package.status)"
+              [ngModel]="selectedStatus[package._id] || package.status"
+              (onChange)="updatePackageStatus(package, $event.value)"
               optionLabel="label"
               optionValue="value"
               styleClass="p-dropdown"
               placeholder="Cambiar estado"
+              [style]="{ width: '200px' }"
+              appendTo="body"
             />
           </td>
         </tr>

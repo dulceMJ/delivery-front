@@ -33,5 +33,9 @@ export const appConfig: ApplicationConfig = {
     PasswordModule,
     ButtonModule,
     CardModule,
+    FormsModule,
+    ButtonModule,
+    InputTextModule,
+
   ],
 };

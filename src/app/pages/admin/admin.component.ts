@@ -15,8 +15,7 @@ import { UserService } from '../../services/user.service';
 import { PackageService, Package } from '../../services/package.service';
 import { Router } from '@angular/router';
 import { NgForm } from '@angular/forms';
-import { environment } from '../../environments/environment';
-
+import { environment } from '../../../environments/environment';
 interface Delivery {
   _id: string;
   username: string;

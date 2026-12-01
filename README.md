@@ -1,59 +1,126 @@
-# DeliveryFront
+# Delivery Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.6.
+Aplicación web para la gestión y seguimiento de entregas, desarrollada con **Angular 19**. Permite administrar usuarios, registrar paquetes, asignar entregas y consultar su estado y ubicación en tiempo real.
 
-## Development server
+## Tecnologías utilizadas
 
-To start a local development server, run:
+- Angular 19
+- TypeScript
+- PrimeNG
+- RxJS
+- Socket.IO Client
+- Leaflet
+- HTML y CSS
+
+## Funcionalidades
+
+### Administrador
+- Inicio de sesión con autenticación mediante JWT.
+- Consulta de usuarios con rol de repartidor.
+- Registro y asignación de paquetes.
+- Consulta de todos los paquetes registrados.
+- Seguimiento de repartidores en el mapa.
+- Actualización en tiempo real de los estados de los paquetes.
+
+### Repartidor
+- Inicio de sesión con autenticación mediante JWT.
+- Consulta de paquetes asignados.
+- Actualización del estado de los paquetes.
+- Envío de ubicación en tiempo real durante las entregas.
+
+## Arquitectura
+
+El frontend se comunica con una API REST desarrollada en Node.js y Express, además de utilizar Socket.IO para la comunicación en tiempo real.
+
+El backend utiliza:
+
+- **PostgreSQL:** almacenamiento de usuarios y paquetes.
+- **Prisma ORM:** acceso y gestión de datos en PostgreSQL.
+- **MongoDB:** almacenamiento de ubicaciones y registros de seguimiento.
+- **JWT:** autenticación y control de acceso según roles.
+
+Repositorio del backend:  
+https://github.com/dulceMJ/back-deliver
+
+## Requisitos previos
+
+Antes de ejecutar el proyecto, asegúrate de tener instalado:
+
+- Node.js
+- npm
+- Angular CLI 19
+
+## Instalación
+
+Clona el repositorio:
+
+```bash
+git clone https://github.com/dulceMJ/delivery-front.git
+```
+
+Accede al directorio:
+
+```bash
+cd delivery-front
+```
+
+Instala las dependencias:
+
+```bash
+npm install
+```
+
+## Servidor de desarrollo
+
+Inicia el servidor local:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre el navegador en:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+La aplicación se actualizará automáticamente cuando realices cambios en los archivos fuente.
 
-```bash
-ng generate --help
-```
+**Importante:** Para utilizar todas las funcionalidades, el backend debe estar instalado y ejecutándose en `http://localhost:4000`.
 
-## Building
+## Compilación
 
-To build the project run:
+Para generar la compilación del proyecto:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Los archivos compilados se almacenarán en el directorio `dist/`.
 
-## Running unit tests
+## Pruebas
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Para ejecutar las pruebas unitarias:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+## Estructura general
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```text
+src/
+└── app/
+    ├── guards/
+    ├── interceptors/
+    ├── pages/
+    │   ├── admin/
+    │   ├── auth/
+    │   └── delivery/
+    └── services/
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Repositorios
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Frontend: https://github.com/dulceMJ/delivery-front
+- Backend: https://github.com/dulceMJ/back-deliver

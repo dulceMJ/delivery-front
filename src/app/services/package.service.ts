@@ -2,6 +2,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Package {
   _id: string;
@@ -26,8 +27,7 @@ export interface UpdatePackageResponse {
   providedIn: 'root'
 })
 export class PackageService {
-  private readonly apiUrl = 'http://localhost:4000/api/packages';
-
+  private readonly apiUrl = `${environment.apiUrl}/packages`;
   constructor(private http: HttpClient) {}
 
   addPackage(

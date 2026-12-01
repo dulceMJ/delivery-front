@@ -15,6 +15,7 @@ import { UserService } from '../../services/user.service';
 import { PackageService, Package } from '../../services/package.service';
 import { Router } from '@angular/router';
 import { NgForm } from '@angular/forms';
+import { environment } from '../../environments/environment';
 
 interface Delivery {
   _id: string;
@@ -67,7 +68,7 @@ export class AdminComponent implements OnInit, OnDestroy, AfterViewInit {
   ngOnInit() {
     this.loadDeliveries();
     this.loadPackages();
-    this.socket = io('http://localhost:4000', {
+    this.socket = io(environment.socketUrl, {
       auth: { token: this.authService.getToken() }
     });
 
@@ -176,7 +177,7 @@ export class AdminComponent implements OnInit, OnDestroy, AfterViewInit {
         if (error.status === 401) {
           errorMessage = 'Sesión no válida. Por favor, inicia sesión nuevamente.';
           this.authService.logout();
-          this.router.navigate(['/login']);
+          this.router.navigate(['/auth/login']);
         } else if (error.status === 403) {
           errorMessage = 'No tienes permiso para ver todos los paquetes.';
         } else if (error.status === 0) {
@@ -270,7 +271,7 @@ assignPackage() {
       this.selectedDelivery = null;
       this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Paquete registrado correctamente' });
       this.loadPackages();
-    
+      
     },
     error: (error) => {
       console.error('Error assigning package:', error);
@@ -278,7 +279,7 @@ assignPackage() {
       if (error.status === 401) {
         errorMessage = 'Sesión no válida. Por favor, inicia sesión nuevamente.';
         this.authService.logout();
-        this.router.navigate(['/login']);
+        this.router.navigate(['/auth/login']);
       } else if (error.status === 400) {
         errorMessage = error.error?.message || 'Datos inválidos. Verifica los campos ingresados.';
       } else if (error.status === 0) {
@@ -300,7 +301,7 @@ assignPackage() {
   logout() {
     this.authService.logout();
     console.log('Sesión cerrada');
-    this.router.navigate(['/login']);
+    this.router.navigate(['/auth/login']);
   }
 
   ngOnDestroy() {

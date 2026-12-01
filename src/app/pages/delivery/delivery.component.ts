@@ -12,6 +12,7 @@ import { io, Socket } from 'socket.io-client';
 import { AuthService } from '../../services/auth.service';
 import { PackageService, Package } from '../../services/package.service';
 import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
 
 interface StatusOption {
   label: string;
@@ -50,7 +51,7 @@ export class DeliveryComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnInit() {
     this.loadAssignedPackages();
-    this.socket = io('http://localhost:4000', {
+    this.socket = io(environment.socketUrl, {
       auth: { token: this.authService.getToken() }
     });
 

@@ -2,6 +2,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface AuthUser {
   _id: string;
@@ -18,7 +19,7 @@ export interface LoginResponse {
 export class AuthService {
   private readonly TOKEN_KEY = 'authToken';
   private readonly USER_KEY = 'authUser';
-  private readonly API_URL = 'http://localhost:4000/api/auth/login';
+  private readonly API_URL = `${environment.apiUrl}/auth/login`;
 
   constructor(private http: HttpClient) {}
 

@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Delivery {
   _id: string;
@@ -13,8 +14,7 @@ export interface Delivery {
   providedIn: 'root'
 })
 export class DeliveryService {
-  private apiUrl = 'http://localhost:4000/api/delivery';
-
+  private apiUrl = `${environment.apiUrl}/delivery`;
   constructor(private http: HttpClient) {}
 
   getDeliveries(): Observable<Delivery[]> {

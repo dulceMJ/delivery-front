@@ -119,8 +119,26 @@ src/
     │   └── delivery/
     └── services/
 ```
+## Usuarios de prueba
 
+El sistema utiliza autenticación JWT y maneja dos roles:
+
+- **Administrador:** administra usuarios y paquetes, asigna entregas y consulta el seguimiento en tiempo real.
+- **Repartidor:** consulta sus paquetes asignados, actualiza sus estados y comparte su ubicación.
+
+Para obtener credenciales de demostración, es necesario solicitarlas al autor del proyecto.
+
+Puedes iniciar sesión con las siguientes cuentas de demostración:
+
+| Rol | Correo electrónico | Contraseña |
+|---|---|---|
+| Administrador | admin@gmail.com | admin123 |
+| Repartidor | delivery1@gmail.com | delivery123 |
+
+Estas cuentas permiten probar las funcionalidades correspondientes a cada rol.
 ## Repositorios
 
 - Frontend: https://github.com/dulceMJ/delivery-front
 - Backend: https://github.com/dulceMJ/back-deliver
+
+**Importante:** La aplicación desplegada se conecta al backend alojado en Render. Para ejecutar el proyecto localmente, configura el backend y las variables de entorno correspondientes.

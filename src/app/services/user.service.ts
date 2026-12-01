@@ -1,4 +1,4 @@
-
+import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -18,7 +18,7 @@ export interface User {
   providedIn: 'root'
 })
 export class UserService {
-  private readonly apiUrl = 'http://localhost:4000/api/usuarios';
+  private readonly apiUrl = `${environment.apiUrl}/usuarios`;
 
   constructor(private http: HttpClient) {}
 

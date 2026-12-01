@@ -1,7 +1,7 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AuthService } from './auth.service';
 
 export interface Package {
   _id: string;
@@ -12,43 +12,51 @@ export interface Package {
   createdAt: string;
 }
 
+export interface CreatePackageResponse {
+  msg: string;
+  package: Package;
+}
+
+export interface UpdatePackageResponse {
+  msg: string;
+  paquete: Package;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class PackageService {
-  private apiUrl = 'http://localhost:4000/api/packages';
+  private readonly apiUrl = 'http://localhost:4000/api/packages';
 
-  constructor(private http: HttpClient, private authService: AuthService) {}
+  constructor(private http: HttpClient) {}
 
-  addPackage(recipientName: string, address: string, assignedTo: string, status: 'Pendiente' | 'En transito' | 'Entregado' | 'Regresado'): Observable<any> {
-    const token = this.authService.getToken();
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    return this.http.post(`${this.apiUrl}/add`, { recipientName, address, assignedTo, status }, { headers });
+  addPackage(
+    recipientName: string,
+    address: string,
+    assignedTo: string,
+    status: Package['status']
+  ): Observable<CreatePackageResponse> {
+    return this.http.post<CreatePackageResponse>(
+      `${this.apiUrl}/add`,
+      { recipientName, address, assignedTo, status }
+    );
   }
 
   getAllPackages(): Observable<Package[]> {
-    const token = this.authService.getToken();
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    return this.http.get<Package[]>(`${this.apiUrl}/all`, { headers });
+    return this.http.get<Package[]>(`${this.apiUrl}/all`);
   }
 
   getAssignedPackages(): Observable<Package[]> {
-    const token = this.authService.getToken();
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    return this.http.get<Package[]>(`${this.apiUrl}/assigned`, { headers });
+    return this.http.get<Package[]>(`${this.apiUrl}/assigned`);
   }
 
-  updatePackageStatus(packageId: string, status: string): Observable<any> {
-    const token = this.authService.getToken();
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    return this.http.put(`${this.apiUrl}/${packageId}/status`, { status }, { headers });
+  updatePackageStatus(
+    packageId: string,
+    status: Package['status']
+  ): Observable<UpdatePackageResponse> {
+    return this.http.put<UpdatePackageResponse>(
+      `${this.apiUrl}/${packageId}/status`,
+      { status }
+    );
   }
 }

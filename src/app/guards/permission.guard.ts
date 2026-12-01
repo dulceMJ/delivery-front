@@ -1,37 +1,31 @@
-import { CanActivateFn, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
-import { inject } from '@angular/core';
-import { JwtHelperService } from '@auth0/angular-jwt';
-import { MessageService } from 'primeng/api';
 
-export const permissionGuard: CanActivateFn = (
-  route: ActivatedRouteSnapshot,
-  state: RouterStateSnapshot
-) => {
+import { CanActivateFn, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { MessageService } from 'primeng/api';
+import { AuthService } from '../services/auth.service';
+
+export const permissionGuard: CanActivateFn = (route) => {
   const router = inject(Router);
   const messageService = inject(MessageService);
+  const authService = inject(AuthService);
 
-  const token = localStorage.getItem('authToken'); // Cambiado de 'token' a 'authToken'
-  const requiredRoles = route.data['roles'] as string[];
-
-  const jwtHelper = new JwtHelperService();
-
-  if (!token || jwtHelper.isTokenExpired(token)) {
-    router.navigate(['/auth/login']);
-    return false;
+  if (authService.isTokenExpired()) {
+    authService.logout();
+    return router.createUrlTree(['/auth/login']);
   }
 
-  const decoded = jwtHelper.decodeToken(token);
-  const userRole = decoded?.role;
+  const userRole = authService.getUser()?.role;
+  const requiredRoles = route.data['roles'] as string[] | undefined;
 
-  if (!requiredRoles.includes(userRole)) {
+  if (!userRole || !requiredRoles?.includes(userRole)) {
     messageService.add({
       severity: 'warn',
       summary: 'Acceso denegado',
       detail: 'No tienes permisos para acceder a esta sección',
       life: 5000
     });
-    router.navigate(['/auth/login']);
-    return false;
+
+    return router.createUrlTree(['/auth/login']);
   }
 
   return true;

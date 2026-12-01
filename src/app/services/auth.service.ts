@@ -1,7 +1,18 @@
+
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { tap } from 'rxjs/operators';
-import { Observable, throwError } from 'rxjs';
+import { Observable, tap } from 'rxjs';
+
+export interface AuthUser {
+  _id: string;
+  username: string;
+  role: 'admin' | 'delivery';
+}
+
+export interface LoginResponse {
+  token: string;
+  user: AuthUser;
+}
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -11,9 +22,11 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  
-  login(username: string, password: string): Observable<any> {
-    return this.http.post<any>(this.API_URL, { username, password }).pipe(
+  login(username: string, password: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(this.API_URL, {
+      username,
+      password
+    }).pipe(
       tap((res) => {
         if (res.token && res.user) {
           this.setToken(res.token);
@@ -27,50 +40,55 @@ export class AuthService {
     return localStorage.getItem(this.TOKEN_KEY);
   }
 
-  setToken(token: string) {
+  setToken(token: string): void {
     localStorage.setItem(this.TOKEN_KEY, token);
   }
 
-  setUser(user: any) {
+  setUser(user: AuthUser): void {
     localStorage.setItem(this.USER_KEY, JSON.stringify(user));
   }
 
-  getUser() {
-    const user = localStorage.getItem(this.USER_KEY);
-    return user ? JSON.parse(user) : null;
+  getUser(): AuthUser | null {
+  const user = localStorage.getItem(this.USER_KEY);
+
+  if (!user) return null;
+
+  try {
+    return JSON.parse(user) as AuthUser;
+  } catch {
+    localStorage.removeItem(this.USER_KEY);
+    return null;
   }
+}
 
-
-  logout() {
+  logout(): void {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USER_KEY);
   }
 
   isTokenExpired(): boolean {
     const token = this.getToken();
+
     if (!token) return true;
 
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    const now = Math.floor(Date.now() / 1000);
-    return payload.exp < now;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return !payload.exp || payload.exp <= Math.floor(Date.now() / 1000);
+    } catch {
+      return true;
+    }
   }
 
   isAdmin(): boolean {
-    const user = this.getUser();
-    return user?.role === 'admin';
+    return this.getUser()?.role === 'admin';
   }
 
   isDelivery(): boolean {
-    const user = this.getUser();
-    return user?.role === 'delivery';
+    return this.getUser()?.role === 'delivery';
   }
 
   hasAllPermissions(perms: string[]): boolean {
     const role = this.getUser()?.role;
-    return perms.includes(role);
-  }
-
-  refreshToken() {
-    return throwError(() => new Error('No hay refresh token implementado'));
+    return !!role && perms.includes(role);
   }
 }

@@ -73,15 +73,8 @@ export class AdminComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.socket.on('connect', () => {
       console.log('Conectado a Socket.io:', this.socket.id);
-      const user = this.authService.getUser();
-      if (user && user._id) {
-        this.socket.emit('join', { userId: user._id, role: 'admin' });
-      } else {
-        console.error('No se encontró userId');
-      }
     });
 
-    
     this.socket.on('locationUpdate', ({ userId, coords }) => {
       const delivery = this.deliveries.find(d => d._id === userId);
       if (delivery) {
@@ -278,12 +271,6 @@ assignPackage() {
       this.messageService.add({ severity: 'success', summary: 'Éxito', detail: 'Paquete registrado correctamente' });
       this.loadPackages();
     
-      const packageData = response.package || response; 
-      this.socket.emit('newPackageAssigned', { 
-        deliveryId: packageData.assignedTo || this.assignedTo, 
-        packageData: packageData
-      });
-      console.log('Emitido newPackageAssigned para deliveryId:', packageData.assignedTo || this.assignedTo);
     },
     error: (error) => {
       console.error('Error assigning package:', error);

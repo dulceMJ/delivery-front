@@ -1,19 +1,17 @@
+
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { JwtHelperService } from '@auth0/angular-jwt';
+import { AuthService } from '../services/auth.service';
 
-export const authGuard: CanActivateFn = (route, state) => {
-  const jwtHelper = new JwtHelperService();
+export const authGuard: CanActivateFn = () => {
   const router = inject(Router);
+  const authService = inject(AuthService);
 
-  const token = localStorage.getItem('authToken'); // Cambiado de 'access_token' a 'authToken'
-
-  // Verifica si el token existe y no está expirado
-  if (token && !jwtHelper.isTokenExpired(token)) {
+  if (!authService.isTokenExpired()) {
     return true;
   }
 
-  // Redirecciona al login si no hay token válido
-  router.navigate(['/auth/login']);
-  return false;
+  authService.logout();
+
+  return router.createUrlTree(['/auth/login']);
 };

@@ -56,12 +56,6 @@ export class DeliveryComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.socket.on('connect', () => {
       console.log('Conectado a Socket.io:', this.socket.id);
-      const user = this.authService.getUser();
-      if (user && user._id) {
-        this.socket.emit('join', { userId: user._id, role: 'delivery' });
-      } else {
-        console.error('No se encontró userId');
-      }
     });
 
     this.socket.on('newPackageAssigned', ({ packageData }) => {
@@ -94,7 +88,7 @@ export class DeliveryComponent implements OnInit, OnDestroy, AfterViewInit {
               summary: 'Éxito',
               detail: `Estado del paquete ${pkg._id} actualizado a ${newStatus}`
             });
-            this.socket.emit('packageUpdate', { packageId: pkg._id, newStatus });
+           // this.socket.emit('packageUpdate', { packageId: pkg._id, newStatus });
           },
           error: (error) => {
             console.error('Error updating package status:', error);
@@ -155,7 +149,6 @@ export class DeliveryComponent implements OnInit, OnDestroy, AfterViewInit {
             const user = this.authService.getUser();
             if (user && user._id) {
               this.socket.emit('locationUpdate', {
-                userId: user._id,
                 coords: { lat: latitude, lng: longitude }
               });
             } else {
